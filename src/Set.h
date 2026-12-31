@@ -6,6 +6,7 @@
 #include <sstream>
 #include <chrono>
 #include <functional>
+#include <vector>
 
 
 class Set{
@@ -38,6 +39,7 @@ public:
     void searchByNumBeds(int beds);
     void searchByNumBaths(double baths);
     void searchByState(string& state);
+    void searchByMultiple(int lowerMR, int upperMR, bool usingMR, string& type, bool usingType, int lowerSF, int upperSF, bool usingSF, int beds, bool usingBeds, double baths, bool usingBaths, string& state, bool usingState);
     void printAll();
 };
 

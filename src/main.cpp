@@ -92,9 +92,9 @@ string readState(){
 
 void printMenu(bool usingSet){
     cout << "==================================================" << endl;
-    cout << "                U.S. HOUSING FINDER 1.0" << endl;
+    cout << "             U.S. HOUSING FINDER 1.0" << endl;
     cout << "==================================================" << endl;
-    cout << "  By Mateo Graber, Luke Dutrow, and Jovani Francois" << endl;
+    cout << "       By Mateo Graber and Jovani Francois" << endl;
     cout << endl;
     cout << "  Current data structure: " << (usingSet ? "Set" : "Map") << endl;
     cout << "--------------------------------------------------" << endl;
@@ -104,8 +104,9 @@ void printMenu(bool usingSet){
     cout << "  4. Search by number of bedrooms" << endl;
     cout << "  5. Search by number of bathrooms" << endl;
     cout << "  6. Search by state" << endl;
-    cout << "  7. Print all" << endl;
-    cout << "  8. Toggle between data structures (currently " << (usingSet ? "set" : "map") << ")" << endl;
+    cout << "  7. Search by multiple criteria" << endl;
+    cout << "  8. Print all" << endl;
+    cout << "  9. Toggle between data structures (currently " << (usingSet ? "set" : "map") << ")" << endl;
     cout << "  0. Exit" << endl;
     cout << "--------------------------------------------------" << endl;
 }
@@ -123,7 +124,7 @@ int main(){
     bool running = true;
     while (running){
         printMenu(usingSet);
-        string choice = readLine("Enter a numerical option (0 through 8): ");
+        string choice = readLine("Enter a numerical option (0 through 9): ");
         cout << endl;
 
         if (choice == "1"){
@@ -191,6 +192,102 @@ int main(){
             }
         }
         else if (choice == "7"){
+            string confirm = toLowercase(readLine("Do you want monthly rent to be a factor in your search? (y/n): "));
+            cout << endl;
+            int lowerMR;
+            int upperMR;
+            bool usingMR;
+            if (confirm == "y" || confirm == "yes"){
+                readRange("monthly rent", " ($)", lowerMR, upperMR);
+                cout << endl;
+                usingMR = true;
+            }
+            else{
+                lowerMR = 0;
+                upperMR = INT_MAX;
+                usingMR = false;
+            }
+
+            confirm = toLowercase(readLine("Do you want housing type to be a factor in your search? (y/n): "));
+            cout << endl;
+            string type;
+            bool usingType;
+            if (confirm == "y" || confirm == "yes"){
+                type = readType();
+                cout << endl;
+                usingType = true;
+            }
+            else{
+                type = "any";
+                usingType = false;
+            }
+
+            confirm = toLowercase(readLine("Do you want square feet to be a factor in your search? (y/n): "));
+            cout << endl;
+            int lowerSF;
+            int upperSF;
+            bool usingSF;
+            if (confirm == "y" || confirm == "yes"){
+                readRange("square feet", "", lowerSF, upperSF);
+                cout << endl;
+                usingSF = true;
+            }
+            else{
+                lowerSF = 0;
+                upperSF = INT_MAX;
+                usingSF = false;
+            }
+
+            confirm = toLowercase(readLine("Do you want number of bedrooms to be a factor in your search? (y/n): "));
+            cout << endl;
+            int beds;
+            bool usingBeds;
+            if (confirm == "y" || confirm == "yes"){
+                beds = readInt("Enter the number of bedrooms: ");
+                cout << endl;
+                usingBeds = true;
+            }
+            else{
+                beds = -1;
+                usingBeds = false;
+            }
+
+            confirm = toLowercase(readLine("Do you want number of bathrooms to be a factor in your search? (y/n): "));
+            cout << endl;
+            double baths;
+            bool usingBaths;
+            if (confirm == "y" || confirm == "yes"){
+                baths = readDouble("Enter the number of bathrooms (e.g., 1.5): ");
+                cout << endl;
+                usingBaths = true;
+            }
+            else{
+                baths = -1.0;
+                usingBaths = false;
+            }
+
+            confirm = toLowercase(readLine("Do you want state to be a factor in your search? (y/n): "));
+            cout << endl;
+            string state;
+            bool usingState;
+            if (confirm == "y" || confirm == "yes"){
+                state = readState();
+                cout << endl;
+                usingState = true;
+            }
+            else{
+                state = "any";
+                usingState = false;
+            }
+
+            if (usingSet){
+                listingSet.searchByMultiple(lowerMR, upperMR, usingMR, type, usingType, lowerSF, upperSF, usingSF, beds, usingBeds, baths, usingBaths, state, usingState);
+            }
+            else{
+                listingMap.searchByMultiple(lowerMR, upperMR, usingMR, type, usingType, lowerSF, upperSF, usingSF, beds, usingBeds, baths, usingBaths, state, usingState);
+            }
+        }
+        else if (choice == "8"){
             string confirm = toLowercase(readLine("This will print every listing (380,000+). Continue? (y/n): "));
             cout << endl;
             if (confirm == "y" || confirm == "yes"){
@@ -202,7 +299,7 @@ int main(){
                 }
             }
         }
-        else if (choice == "8"){
+        else if (choice == "9"){
             usingSet = !usingSet;
             cout << "Data structure has been toggled to " << (usingSet ? "set" : "map") << "." << endl;
             cout << endl;
@@ -211,7 +308,7 @@ int main(){
             running = false;
         }
         else{
-            cout << "Invalid option. Please enter a number from 0 through 8." << endl;
+            cout << "Invalid option. Please enter a number from 0 through 9." << endl;
             cout << endl;
         }
     }
