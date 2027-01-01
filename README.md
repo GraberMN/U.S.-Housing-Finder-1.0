@@ -1,7 +1,7 @@
 <h1> U.S. Housing Finder 1.0 </h1>
 
 This search tool enables users to efficiently find housing across the U.S. that meets their diverse needs (monthly rent, type, sq. feet, beds, baths, and state).
-{Project 3 for DSA}
+{originally Project 3 for DSA}
 
 Note: The housing dataset used is outdated, but that does not impact the functionality provided by this search tool.
 
@@ -15,6 +15,7 @@ Note: The housing dataset used is outdated, but that does not impact the functio
 - Search listings by number of bedrooms
 - Search listings by number of bathrooms
 - Search listings by state
+- Search listings by multiple criteria
 - Print all listings
 
 <h2> Instructions for Installing and Running  </h2>
@@ -36,7 +37,6 @@ For any issues that you may experience, contact grabermn3@gmail.com.
 
 - Mateo Graber {GraberMN} (https://github.com/GraberMN)
 - Jovani Francois {JovaniFrancois} (https://github.com/JovaniFrancois)
-- Luke Dutrow {LDutrow} (https://github.com/LDutrow)
 
 <h2> License  </h2>
 

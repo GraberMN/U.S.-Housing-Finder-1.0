@@ -295,6 +295,98 @@ void Set::searchByState(string& state){
     cout << endl;
 }
 
+void Set::searchByMultiple(int lowerMR, int upperMR, bool usingMR, string& type, bool usingType, int lowerSF, int upperSF, bool usingSF, int beds, bool usingBeds, double baths, bool usingBaths, string& state, bool usingState){
+    auto time1 = chrono::high_resolution_clock::now();
+
+    // For title of output (e.g., 'Listings in the state of ME:')
+    int numCriteriaUsed = 0;
+    vector<bool> criteria = {usingMR, usingType, usingSF, usingBeds, usingBaths, usingState};
+    for (bool criterion : criteria)
+    {
+        if (criterion)
+            numCriteriaUsed++;
+    }
+    if (numCriteriaUsed == 0)
+    {
+        cout << "All listings:" << endl;
+        cout << endl;
+    }
+    else if (numCriteriaUsed == 1)
+    {
+        if (usingMR)
+            cout << "Listings between $" << lowerMR << " and $" << upperMR << " (inclusive):" << endl;
+        else if (usingType)
+            cout << "Listings of the " << type << " type:" << endl;
+        else if (usingSF)
+            cout << "Listings between " << lowerSF << " and " << upperSF << " sqfeet (inclusive):" << endl;
+        else if (usingBeds)
+        {
+            if (beds == 1)
+                cout << "Listings with " << beds << " bedroom:" << endl;
+            else
+                cout << "Listings with " << beds << " bedrooms:" << endl;
+        }
+        else if (usingBaths)
+        {
+            if (baths == 1)
+                cout << "Listings with " << baths << " bathroom:" << endl;
+            else
+                cout << "Listings with " << baths << " bathrooms:" << endl;
+        }
+        else
+        {
+            string stateUppercase = state;
+            for (int i = 0; i < stateUppercase.length(); i++)
+                stateUppercase[i] = (char)(stateUppercase[i] - 32);
+            cout << "Listings in the state of " << stateUppercase << ":" << endl;
+        }
+        cout << endl;
+    }
+    else
+    {
+        cout << "Listings meeting all of these criteria:" << endl;
+        if (usingMR)
+            cout << ">> monthly rent: $" << lowerMR << "-" << upperMR << " (inclusive)" << endl;
+        if (usingType)
+            cout << ">> type: " << type << endl;
+        if (usingSF)
+            cout << ">> sqfeet: " << lowerSF << "-" << upperSF << " (inclusive)" << endl;
+        if (usingBeds)
+            cout << ">> beds: " << beds << endl;
+        if (usingBaths)
+            cout << ">> baths: " << baths << endl;
+        if (usingState)
+        {
+            string stateUppercase = state;
+            for (int i = 0; i < stateUppercase.length(); i++)
+                stateUppercase[i] = (char)(stateUppercase[i] - 32);
+            cout << ">> state: " << stateUppercase << endl;
+        }
+        cout << endl;
+    }
+
+    // Finding and printing out valid Listings
+    int numFound = 0;
+    searchTable([&](Listing& listing)
+    {
+        return ((listing.monthlyRent >= lowerMR && listing.monthlyRent <= upperMR) &&
+            (usingType ? listing.type == type : true) &&
+            (listing.sqfeet >= lowerSF && listing.sqfeet <= upperSF) &&
+            (usingBeds ? listing.beds == beds : true) &&
+            (usingBaths ? listing.baths == baths : true) &&
+            (usingState ? listing.state == state : true));
+    }, numFound);
+    if (numFound == 1)
+        cout << numFound << " listing found." << endl;
+    else
+        cout << numFound << " listings found." << endl;
+
+    auto time2 = chrono::high_resolution_clock::now();
+    auto duration = chrono::duration_cast<chrono::milliseconds>(time2 - time1);
+    cout << "This operation took " << duration.count() << " milliseconds." << endl;
+    cout << endl;
+}
+
 void Set::printAll(){
     auto time1 = chrono::high_resolution_clock::now();
 

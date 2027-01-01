@@ -11,6 +11,7 @@
 #include <fstream>
 #include <sstream>
 #include <chrono>
+#include <vector>
 
 // Each key value pair in the HashMap consists of a unique key (listing ID) and a value (Listing object).
 // The HashMap has an initial bucket count of 5, has a max load factor of 0.8, and uses linear probing for collisions.
@@ -38,6 +39,7 @@ public:
     void searchByNumBeds(int beds);
     void searchByNumBaths(double baths);
     void searchByState(string& state);
+    void searchByMultiple(int lowerMR, int upperMR, bool usingMR, string& type, bool usingType, int lowerSF, int upperSF, bool usingSF, int beds, bool usingBeds, double baths, bool usingBaths, string& state, bool usingState);
     void printAll();
 };
 
